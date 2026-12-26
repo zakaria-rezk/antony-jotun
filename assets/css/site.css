@@ -415,3 +415,4 @@ html.is-menu-open .site-header.is-stuck{box-shadow:none}
 @media (max-width:359px){
   .drawer__foot{flex-wrap:wrap}
 }
+html.is-menu-open,html.is-menu-open body{overflow:hidden;overscroll-behavior:none}
