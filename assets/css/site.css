@@ -416,3 +416,4 @@ html.is-menu-open .site-header.is-stuck{box-shadow:none}
   .drawer__foot{flex-wrap:wrap}
 }
 html.is-menu-open,html.is-menu-open body{overflow:hidden;overscroll-behavior:none}
+html.is-menu-open .drawer__panel{touch-action:pan-y}

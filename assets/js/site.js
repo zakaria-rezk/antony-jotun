@@ -15,6 +15,10 @@
   /* ---------- mobile drawer ---------- */
   var drawer = document.getElementById('drawer');
   var menuBtn = document.getElementById('menuBtn');
+  var blockScroll = function (e) {
+    if (drawer && drawer.querySelector('.drawer__panel').contains(e.target)) return;
+    e.preventDefault();
+  };
   if (drawer && menuBtn) {
     var open = function () {
       drawer.classList.add('is-open');
@@ -22,8 +26,7 @@
       menuBtn.setAttribute('aria-expanded', 'true');
       document.documentElement.classList.add('is-menu-open');
       document.documentElement.style.overflow = 'hidden';
-      var first = drawer.querySelector('.drawer__links a');
-      if (first) first.focus({ preventScroll: true });
+      document.addEventListener('touchmove', blockScroll, { passive: false });
     };
     var close = function () {
       drawer.classList.remove('is-open');
@@ -31,6 +34,7 @@
       menuBtn.setAttribute('aria-expanded', 'false');
       document.documentElement.classList.remove('is-menu-open');
       document.documentElement.style.overflow = '';
+      document.removeEventListener('touchmove', blockScroll, { passive: false });
     };
     menuBtn.addEventListener('click', function () {
       if (drawer.classList.contains('is-open')) close(); else open();
