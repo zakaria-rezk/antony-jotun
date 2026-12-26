@@ -355,11 +355,11 @@ html[dir="ltr"] .product__name em{text-transform:uppercase}
 
 /* ---------- colours on the wall ---------- */
 .wall{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:5/4;box-shadow:var(--shadow-lg);isolation:isolate;background:#20211f}
-@media (min-width:760px){.wall{aspect-ratio:16/9}}
+@media (min-width:760px){.wall{aspect-ratio:21/9;max-height:470px}}
 .wall__surface{position:absolute;inset:0;background:var(--paint,#F5ECDB);transition:background-color .5s ease}
 .wall__surface::after{content:"";position:absolute;inset:0;background-image:url(../img/plaster.webp);background-size:420px;mix-blend-mode:multiply;opacity:.32;pointer-events:none}
-.wall__surface::before{content:"";position:absolute;inset:0;background:linear-gradient(104deg,rgba(255,255,255,.34),rgba(255,255,255,0) 46%,rgba(0,0,0,.14));mix-blend-mode:soft-light;pointer-events:none}
-.wall__corner{position:absolute;inset-block:0;inset-inline-start:0;width:26%;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0));pointer-events:none}
+.wall__surface::before{content:"";position:absolute;inset:0;background:linear-gradient(104deg,rgba(255,255,255,.32),rgba(255,255,255,0) 42%,rgba(0,0,0,.12)),linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,0) 22%),linear-gradient(0deg,rgba(0,0,0,.10),rgba(0,0,0,0) 26%);mix-blend-mode:soft-light;pointer-events:none}
+.wall__corner{position:absolute;inset-block:0;inset-inline-start:0;width:34%;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,.05) 26%,rgba(0,0,0,0) 62%);pointer-events:none}
 .wall__base{position:absolute;inset-inline:0;bottom:11%;height:2.4%;background:linear-gradient(#f8f4ec,#d9cfc0);box-shadow:0 8px 16px -6px rgba(0,0,0,.35)}
 .wall__floor{position:absolute;inset-inline:0;bottom:0;height:11%;background-image:url(../img/floor.webp);background-size:auto 100%;background-repeat:repeat-x}
 .wall__floor::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,0) 45%)}
