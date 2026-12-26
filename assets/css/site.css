@@ -105,14 +105,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* mobile drawer */
 .drawer{position:fixed;inset:0;z-index:80;display:grid;place-items:end stretch;pointer-events:none}
-.drawer__panel{background:var(--cream);padding:22px var(--pad) calc(28px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 -30px 60px -40px rgba(45,37,32,.7);border-radius:22px 22px 0 0}
+.drawer__panel{background:var(--cream);padding:20px var(--pad) calc(24px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 -30px 60px -40px rgba(45,37,32,.7);border-radius:22px 22px 0 0;max-height:calc(100vh - 6px);max-height:calc(100dvh - 6px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .drawer__scrim{position:absolute;inset:0;background:rgba(27,29,33,.45);opacity:0;transition:opacity .3s}
 .drawer.is-open{pointer-events:auto}
 .drawer.is-open .drawer__panel{transform:none}
 .drawer.is-open .drawer__scrim{opacity:1}
 .drawer__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.drawer__links{display:grid;gap:2px;font-size:1.06rem;font-weight:500}
-.drawer__links a{padding:13px 2px;border-bottom:1px solid var(--line)}
+.drawer__links{display:grid;gap:0;font-size:1.04rem;font-weight:500}
+.drawer__links a{padding:12px 2px;border-bottom:1px solid var(--line)}
 .drawer__foot{display:flex;gap:10px;margin-top:18px}
 
 /* ---------- buttons ---------- */
@@ -396,4 +396,22 @@ html[dir="ltr"] .product__name em{text-transform:uppercase}
 }
 @media (max-width:939px){
   .nav+.header-tools{margin-inline-start:auto}
+}
+
+/* ---------- mobile menu: icon state, short screens, header above scrim ---------- */
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-burger{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:block}
+html.is-menu-open .site-header{z-index:90}
+html.is-menu-open .site-header.is-stuck{box-shadow:none}
+.drawer__close{display:none}
+@media (max-height:680px){
+  .drawer__panel{padding-top:16px}
+  .drawer__links{font-size:.98rem}
+  .drawer__links a{padding:9px 2px}
+  .drawer__top{margin-bottom:8px}
+  .drawer__foot{margin-top:12px}
+}
+@media (max-width:359px){
+  .drawer__foot{flex-wrap:wrap}
 }

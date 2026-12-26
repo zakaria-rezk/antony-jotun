@@ -20,15 +20,21 @@
       drawer.classList.add('is-open');
       drawer.setAttribute('aria-hidden', 'false');
       menuBtn.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('is-menu-open');
       document.documentElement.style.overflow = 'hidden';
+      var first = drawer.querySelector('.drawer__links a');
+      if (first) first.focus({ preventScroll: true });
     };
     var close = function () {
       drawer.classList.remove('is-open');
       drawer.setAttribute('aria-hidden', 'true');
       menuBtn.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('is-menu-open');
       document.documentElement.style.overflow = '';
     };
-    menuBtn.addEventListener('click', open);
+    menuBtn.addEventListener('click', function () {
+      if (drawer.classList.contains('is-open')) close(); else open();
+    });
     drawer.addEventListener('click', function (e) {
       if (e.target.closest('[data-close]')) close();
     });
