@@ -394,3 +394,6 @@ html[dir="ltr"] .product__name em{text-transform:uppercase}
   .header-tools{margin-inline-start:0}
   .header-inner{gap:clamp(14px,2vw,26px)}
 }
+@media (max-width:939px){
+  .nav+.header-tools{margin-inline-start:auto}
+}
