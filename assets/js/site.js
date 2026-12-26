@@ -71,36 +71,88 @@
     setTimeout(sweep, 1500);
   }
 
-  /* ---------- colour swatches ---------- */
-  var stage = document.getElementById('colourStage');
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  if (stage && chips.length) {
+  /* ---------- colours on the wall ---------- */
+  var wall = document.getElementById('colourStage');
+  var patches = Array.prototype.slice.call(document.querySelectorAll('.patch'));
+  if (wall && patches.length) {
     var codeEl = document.getElementById('colourCode');
     var nameEl = document.getElementById('colourName');
     var descEl = document.getElementById('colourDesc');
+    var shadeWrap = document.getElementById('colourShades');
 
-    var inkFor = function (hex) {
-      var r = parseInt(hex.substr(1, 2), 16);
-      var g = parseInt(hex.substr(3, 2), 16);
-      var b = parseInt(hex.substr(5, 2), 16);
-      var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      return lum > 0.62 ? '#1B1D21' : '#FFF1DB';
+    var toHsl = function (hex) {
+      var r = parseInt(hex.substr(1, 2), 16) / 255,
+          g = parseInt(hex.substr(3, 2), 16) / 255,
+          b = parseInt(hex.substr(5, 2), 16) / 255;
+      var max = Math.max(r, g, b), min = Math.min(r, g, b);
+      var h = 0, s = 0, l = (max + min) / 2, d = max - min;
+      if (d) {
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return [h * 360, s * 100, l * 100];
     };
 
-    var select = function (chip) {
-      var hex = chip.getAttribute('data-hex');
-      stage.style.backgroundColor = hex;
-      stage.style.color = inkFor(hex);
-      codeEl.textContent = 'JOTUN ' + chip.getAttribute('data-code');
-      nameEl.textContent = chip.getAttribute('data-name');
-      descEl.textContent = chip.getAttribute('data-desc');
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+    var fromHsl = function (h, s, l) {
+      h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+      var c = (1 - Math.abs(2 * l - 1)) * s;
+      var x = c * (1 - Math.abs((h / 60) % 2 - 1));
+      var m = l - c / 2, r = 0, g = 0, b = 0;
+      if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; }
+      else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; }
+      else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+      var hex = function (v) { var t = Math.round((v + m) * 255).toString(16); return t.length === 1 ? '0' + t : t; };
+      return '#' + hex(r) + hex(g) + hex(b);
     };
 
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () { select(chip); });
+    var shadesOf = function (hex) {
+      var hsl = toHsl(hex), out = [], steps = [16, 8, 0, -8, -16];
+      for (var i = 0; i < steps.length; i++) {
+        var l = Math.min(96, Math.max(7, hsl[2] + steps[i]));
+        out.push(fromHsl(hsl[0], hsl[1], l));
+      }
+      return out;
+    };
+
+    var paint = function (hex) { wall.style.setProperty('--paint', hex); };
+
+    var renderShades = function (hex) {
+      if (!shadeWrap) return;
+      shadeWrap.innerHTML = '';
+      shadesOf(hex).forEach(function (h, i) {
+        var b = document.createElement('button');
+        b.className = 'shade';
+        b.type = 'button';
+        b.style.setProperty('--c', h);
+        b.setAttribute('data-hex', h);
+        b.setAttribute('aria-pressed', i === 2 ? 'true' : 'false');
+        b.setAttribute('aria-label', 'درجة ' + (i + 1));
+        b.addEventListener('click', function () {
+          paint(h);
+          Array.prototype.forEach.call(shadeWrap.children, function (c) {
+            c.setAttribute('aria-pressed', String(c === b));
+          });
+        });
+        shadeWrap.appendChild(b);
+      });
+    };
+
+    var select = function (patch) {
+      var hex = patch.getAttribute('data-hex');
+      paint(hex);
+      if (codeEl) codeEl.textContent = patch.getAttribute('data-code') ? 'JOTUN ' + patch.getAttribute('data-code') : '';
+      if (nameEl) nameEl.textContent = patch.getAttribute('data-name');
+      if (descEl) descEl.textContent = patch.getAttribute('data-desc');
+      patches.forEach(function (p) { p.setAttribute('aria-pressed', String(p === patch)); });
+      renderShades(hex);
+    };
+
+    patches.forEach(function (p) {
+      p.addEventListener('click', function () { select(p); });
     });
-    select(chips[0]);
+    select(patches[0]);
   }
 
   /* ---------- inline video players ---------- */

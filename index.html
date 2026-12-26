@@ -175,7 +175,7 @@
 
       <div class="products">
         <article class="product reveal">
-          <div class="product__media"><span class="product__num">٠١</span><img src="assets/img/tin-hayat.webp" alt="علبة دهان جوتن فينوماستيك حياة" width="310" height="300" loading="lazy"></div>
+          <div class="product__media"><span class="product__num">٠١</span><img src="assets/img/tin-life.webp" alt="علبة دهان جوتن فينوماستيك حياة" width="310" height="300" loading="lazy"></div>
           <div class="product__body">
             <div class="product__name"><b>حياة</b><em>Fenomastic Wonderwall Life</em></div>
             <p>دهان داخلي للغرف اللي عايشة فعلًا.</p>
@@ -223,14 +223,14 @@
         </article>
 
         <article class="product reveal" data-d="3">
-          <div class="product__media"><span class="product__num">٠٤</span><img src="assets/img/tin-durosan.webp" alt="علبة دهان جوتن ديروسان أكشن للخشب" width="310" height="290" loading="lazy"></div>
+          <div class="product__media"><span class="product__num">٠٤</span><img src="assets/img/tin-exterior.webp" alt="علبة دهان جوتن جوتاشيلد إيترنا للواجهات" width="310" height="300" loading="lazy"></div>
           <div class="product__body">
-            <div class="product__name"><b>أكشن</b><em>Durosan Action</em></div>
-            <p>دهان مخصص للخشب، سريع واقتصادي.</p>
+            <div class="product__name"><b>جوتاشيلد إيترنا</b><em>Jotashield Eterna</em></div>
+            <p>لواجهات البيت اللي شايفة شمس طول السنة.</p>
             <ul>
-              <li>دهان اقتصادي وسريع الجفاف</li>
-              <li>بياض ناصع وتغطية جيدة جدًا</li>
-              <li>سهل الاستخدام وسريع الإنجاز</li>
+              <li>ألوان بتفضل ثابتة ومش بتفقد لونها</li>
+              <li>تقنية مضادة للأتربة — الحيطة تفضل نضيفة أطول</li>
+              <li>مقاومة للجو وغسيل سهل</li>
             </ul>
             <span class="product__ask">اسأل عنه في المعرض
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -285,33 +285,50 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="sec-num">٠٣ — الألوان</p>
-        <h2>خمس درجات، خمس إحساسات</h2>
-        <p>من كارت جوتن للدهانات الداخلية. دوس على الدرجة تشوف اسمها ووصفها، وهتلاقي الكارت كامل في المعرض.</p>
+        <h2>عشرين لون، والحيطة هي الكارت</h2>
+        <p>دوس على أي لون وشوفه دهان على حيطة حقيقية، وبعد كده اختار الدرجة اللي تعجبك من درجاته — من الأفتح للأغمق.</p>
       </div>
 
-      <div class="colour">
-        <div class="colour__stage reveal" id="colourStage" style="background-color:#F5ECDB">
-          <div>
-            <p class="colour__code" id="colourCode">JOTUN 0552</p>
-            <p class="colour__name" id="colourName">بريز</p>
-            <p class="colour__desc" id="colourDesc">أبيض دافي، مشرق وواسع</p>
-          </div>
-          <p class="colour__desc" style="font-size:.78rem;opacity:.7">الدرجة على الشاشة تقريبية — الكارت الورقي هو المرجع</p>
+      <div class="wall reveal" id="colourStage" style="--paint:#F5ECDB">
+        <div class="wall__surface"></div>
+        <div class="wall__corner"></div>
+        <div class="wall__base"></div>
+        <div class="wall__floor"></div>
+        <div class="wall__card">
+          <p class="wall__code" id="colourCode">JOTUN 0552</p>
+          <p class="wall__name" id="colourName">بريز</p>
+          <p class="wall__desc" id="colourDesc">أبيض دافي، مشرق وواسع</p>
+          <div class="wall__shades" id="colourShades" role="group" aria-label="درجات اللون"></div>
         </div>
-        <div class="colour__side reveal" data-d="1">
-          <div class="chips" role="group" aria-label="درجات الألوان">
-            <button class="chip" data-code="0552" data-name="بريز" data-desc="أبيض دافي، مشرق وواسع" data-hex="#F5ECDB" aria-pressed="true"><span class="chip__dot" style="background:#F5ECDB"></span><span class="chip__label">0552</span></button>
-            <button class="chip" data-code="10341" data-name="لايستون" data-desc="رمادي أنيق وعصري" data-hex="#E1E1D9" aria-pressed="false"><span class="chip__dot" style="background:#E1E1D9"></span><span class="chip__label">10341</span></button>
-            <button class="chip" data-code="9918" data-name="كلاسيك وايت" data-desc="أبيض نقي، مناسب لكل الديكورات" data-hex="#EDEDED" aria-pressed="false"><span class="chip__dot" style="background:#EDEDED"></span><span class="chip__label">9918</span></button>
-            <button class="chip" data-code="1519" data-name="فانيلا لاتيه" data-desc="بيج دافي، مريح وراقي" data-hex="#F3E6CF" aria-pressed="false"><span class="chip__dot" style="background:#F3E6CF"></span><span class="chip__label">1519</span></button>
-            <button class="chip" data-code="1624" data-name="سكاي لايت" data-desc="أزرق هادي وحديث" data-hex="#D8E4E7" aria-pressed="false"><span class="chip__dot" style="background:#D8E4E7"></span><span class="chip__label">1624</span></button>
-          </div>
-          <p class="colour__note">في المعرض بنوريك الدرجة على الكارت، وبنجهزهالك باللمعة اللي تناسب الأوضة — نص لمعة، ربع لمعة، أو مط.</p>
-          <div class="colour__cta">
-            <a class="btn btn--primary" href="tel:+201024540850">اطلب كارت الألوان</a>
-            <a class="btn btn--ghost" href="https://wa.me/201280992083" target="_blank" rel="noopener">ابعت على واتساب</a>
-          </div>
-        </div>
+        <p class="wall__note">في المعرض بنوريك الدرجة على الكارت الورقي، وبنخلطها باللمعة اللي تناسب الأوضة — نص لمعة، ربع لمعة، أو مط. الدرجة على الشاشة تقريبية.</p>
+      </div>
+
+      <div class="patches reveal" data-d="1" role="group" aria-label="الألوان">
+        <button class="patch" data-hex="#F5ECDB" data-name="بريز" data-code="0552" data-desc="أبيض دافي، مشرق وواسع" aria-pressed="false" style="--c:#F5ECDB;--t:#1B1D21"><span class="patch__meta"><b>بريز</b><i>JOTUN 0552</i></span></button>
+        <button class="patch" data-hex="#E1E1D9" data-name="لايستون" data-code="10341" data-desc="رمادي أنيق وعصري" aria-pressed="false" style="--c:#E1E1D9;--t:#1B1D21"><span class="patch__meta"><b>لايستون</b><i>JOTUN 10341</i></span></button>
+        <button class="patch" data-hex="#EDEDED" data-name="كلاسيك وايت" data-code="9918" data-desc="أبيض نقي، مناسب لكل الديكورات" aria-pressed="false" style="--c:#EDEDED;--t:#1B1D21"><span class="patch__meta"><b>كلاسيك وايت</b><i>JOTUN 9918</i></span></button>
+        <button class="patch" data-hex="#F3E6CF" data-name="فانيلا لاتيه" data-code="1519" data-desc="بيج دافي، مريح وراقي" aria-pressed="false" style="--c:#F3E6CF;--t:#1B1D21"><span class="patch__meta"><b>فانيلا لاتيه</b><i>JOTUN 1519</i></span></button>
+        <button class="patch" data-hex="#D8E4E7" data-name="سكاي لايت" data-code="1624" data-desc="أزرق هادي وحديث" aria-pressed="false" style="--c:#D8E4E7;--t:#1B1D21"><span class="patch__meta"><b>سكاي لايت</b><i>JOTUN 1624</i></span></button>
+        <button class="patch" data-hex="#F6F2E9" data-name="أبيض عاجي" data-code="" data-desc="أبيض دافي بلمسة كريمي" aria-pressed="false" style="--c:#F6F2E9;--t:#1B1D21"><span class="patch__meta"><b>أبيض عاجي</b><i>06</i></span></button>
+        <button class="patch" data-hex="#E8D7BC" data-name="بيج رملي" data-code="" data-desc="بيج ترابي هادي للصالات" aria-pressed="false" style="--c:#E8D7BC;--t:#1B1D21"><span class="patch__meta"><b>بيج رملي</b><i>07</i></span></button>
+        <button class="patch" data-hex="#D6C0A3" data-name="توفي دافئ" data-code="" data-desc="توفي دافي يمشي مع الخشب" aria-pressed="false" style="--c:#D6C0A3;--t:#1B1D21"><span class="patch__meta"><b>توفي دافئ</b><i>08</i></span></button>
+        <button class="patch" data-hex="#B98E6A" data-name="طيني" data-code="" data-desc="طيني غني للجدران المميزة" aria-pressed="false" style="--c:#B98E6A;--t:#FFF6E7"><span class="patch__meta"><b>طيني</b><i>09</i></span></button>
+        <button class="patch" data-hex="#8A5A3B" data-name="بني محروق" data-code="" data-desc="بني غامق للتفاصيل والخشب" aria-pressed="false" style="--c:#8A5A3B;--t:#FFF6E7"><span class="patch__meta"><b>بني محروق</b><i>10</i></span></button>
+        <button class="patch" data-hex="#C99A63" data-name="كراميل" data-code="" data-desc="كراميل دافي يضيف دفء" aria-pressed="false" style="--c:#C99A63;--t:#1B1D21"><span class="patch__meta"><b>كراميل</b><i>11</i></span></button>
+        <button class="patch" data-hex="#D3A94F" data-name="خردلي" data-code="" data-desc="أصفر خردلي جسور" aria-pressed="false" style="--c:#D3A94F;--t:#1B1D21"><span class="patch__meta"><b>خردلي</b><i>12</i></span></button>
+        <button class="patch" data-hex="#8C9268" data-name="زيتوني" data-code="" data-desc="زيتوني هادي للريسبشن" aria-pressed="false" style="--c:#8C9268;--t:#FFF6E7"><span class="patch__meta"><b>زيتوني</b><i>13</i></span></button>
+        <button class="patch" data-hex="#C6D6C0" data-name="أخضر نعناعي" data-code="" data-desc="أخضر فاتح منعش" aria-pressed="false" style="--c:#C6D6C0;--t:#1B1D21"><span class="patch__meta"><b>أخضر نعناعي</b><i>14</i></span></button>
+        <button class="patch" data-hex="#4F6350" data-name="أخضر غامق" data-code="" data-desc="أخضر غامق فخم" aria-pressed="false" style="--c:#4F6350;--t:#FFF6E7"><span class="patch__meta"><b>أخضر غامق</b><i>15</i></span></button>
+        <button class="patch" data-hex="#C4D8E6" data-name="أزرق سماوي" data-code="" data-desc="أزرق فاتح للغرف الصغيرة" aria-pressed="false" style="--c:#C4D8E6;--t:#1B1D21"><span class="patch__meta"><b>أزرق سماوي</b><i>16</i></span></button>
+        <button class="patch" data-hex="#6E8CA6" data-name="أزرق بحري" data-code="" data-desc="أزرق متوسط هادي" aria-pressed="false" style="--c:#6E8CA6;--t:#FFF6E7"><span class="patch__meta"><b>أزرق بحري</b><i>17</i></span></button>
+        <button class="patch" data-hex="#2F4159" data-name="كحلي" data-code="" data-desc="كحلي غامق للجدران الرئيسية" aria-pressed="false" style="--c:#2F4159;--t:#FFF6E7"><span class="patch__meta"><b>كحلي</b><i>18</i></span></button>
+        <button class="patch" data-hex="#B9B4AC" data-name="رمادي دافئ" data-code="" data-desc="رمادي محايد لكل مكان" aria-pressed="false" style="--c:#B9B4AC;--t:#1B1D21"><span class="patch__meta"><b>رمادي دافئ</b><i>19</i></span></button>
+        <button class="patch" data-hex="#55565A" data-name="رمادي فحمي" data-code="" data-desc="فحمي غامق للتباين" aria-pressed="false" style="--c:#55565A;--t:#FFF6E7"><span class="patch__meta"><b>رمادي فحمي</b><i>20</i></span></button>
+      </div>
+
+      <div class="colour__cta reveal" data-d="2">
+        <a class="btn btn--primary" href="tel:+201024540850">اطلب كارت الألوان</a>
+        <a class="btn btn--ghost" href="https://wa.me/201280992083" target="_blank" rel="noopener">ابعت على واتساب</a>
       </div>
     </div>
   </section>

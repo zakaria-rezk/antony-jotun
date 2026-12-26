@@ -172,7 +172,7 @@
 
       <div class="products">
         <article class="product reveal">
-          <div class="product__media"><span class="product__num">01</span><img src="../assets/img/tin-hayat.webp" alt="Jotun Fenomastic Wonderwall Life tin" width="310" height="300" loading="lazy"></div>
+          <div class="product__media"><span class="product__num">01</span><img src="../assets/img/tin-life.webp" alt="Jotun Fenomastic Wonderwall Life tin" width="310" height="300" loading="lazy"></div>
           <div class="product__body">
             <div class="product__name"><b>Hayat</b><em>Fenomastic Wonderwall Life</em></div>
             <p>An interior paint for rooms that actually get lived in.</p>
@@ -220,14 +220,14 @@
         </article>
 
         <article class="product reveal" data-d="3">
-          <div class="product__media"><span class="product__num">04</span><img src="../assets/img/tin-durosan.webp" alt="Jotun Durosan Action wood paint tin" width="310" height="290" loading="lazy"></div>
+          <div class="product__media"><span class="product__num">04</span><img src="../assets/img/tin-exterior.webp" alt="Jotun Jotashield Eterna exterior paint tin" width="310" height="300" loading="lazy"></div>
           <div class="product__body">
-            <div class="product__name"><b>Action</b><em>Durosan Action</em></div>
-            <p>A wood paint: quick, economical, does the job.</p>
+            <div class="product__name"><b>Jotashield Eterna</b><em>Exterior</em></div>
+            <p>For the façades that take the sun all year.</p>
             <ul>
-              <li>Economical, fast-drying paint</li>
-              <li>Bright white with very good coverage</li>
-              <li>Easy to use and quick to finish</li>
+              <li>Colours that hold and don't fade</li>
+              <li>Anti-dust technology — the wall stays cleaner for longer</li>
+              <li>Weather tested and easy to wash</li>
             </ul>
             <span class="product__ask">Ask about it in the showroom
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -281,33 +281,50 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="sec-num">03 — Colours</p>
-        <h2>Five shades, five moods</h2>
-        <p>From the Jotun interior card. Tap a shade to see its name and how it reads, and the full card is in the showroom.</p>
+        <h2>Twenty colours, painted on the wall</h2>
+        <p>Tap any colour and see it as paint on a real wall, then pick the shade you want from its own range, lightest to deepest.</p>
       </div>
 
-      <div class="colour">
-        <div class="colour__stage reveal" id="colourStage" style="background-color:#F5ECDB">
-          <div>
-            <p class="colour__code" id="colourCode">JOTUN 0552</p>
-            <p class="colour__name" id="colourName">Breeze</p>
-            <p class="colour__desc" id="colourDesc">A warm white — bright and roomy</p>
-          </div>
-          <p class="colour__desc" style="font-size:.78rem;opacity:.7">On screen the shade is approximate — the paper card is the reference</p>
+      <div class="wall reveal" id="colourStage" style="--paint:#F5ECDB">
+        <div class="wall__surface"></div>
+        <div class="wall__corner"></div>
+        <div class="wall__base"></div>
+        <div class="wall__floor"></div>
+        <div class="wall__card">
+          <p class="wall__code" id="colourCode">JOTUN 0552</p>
+          <p class="wall__name" id="colourName">Breeze</p>
+          <p class="wall__desc" id="colourDesc">A warm white, bright and roomy</p>
+          <div class="wall__shades" id="colourShades" role="group" aria-label="Shades"></div>
         </div>
-        <div class="colour__side reveal" data-d="1">
-          <div class="chips" role="group" aria-label="Colour shades">
-            <button class="chip" data-code="0552" data-name="Breeze" data-desc="A warm white — bright and roomy" data-hex="#F5ECDB" aria-pressed="true"><span class="chip__dot" style="background:#F5ECDB"></span><span class="chip__label">0552</span></button>
-            <button class="chip" data-code="10341" data-name="Limestone" data-desc="An elegant, modern grey" data-hex="#E1E1D9" aria-pressed="false"><span class="chip__dot" style="background:#E1E1D9"></span><span class="chip__label">10341</span></button>
-            <button class="chip" data-code="9918" data-name="Classic White" data-desc="Pure white, works with every style" data-hex="#EDEDED" aria-pressed="false"><span class="chip__dot" style="background:#EDEDED"></span><span class="chip__label">9918</span></button>
-            <button class="chip" data-code="1519" data-name="Vanilla Latte" data-desc="A warm beige, calm and refined" data-hex="#F3E6CF" aria-pressed="false"><span class="chip__dot" style="background:#F3E6CF"></span><span class="chip__label">1519</span></button>
-            <button class="chip" data-code="1624" data-name="Skylight" data-desc="A quiet, modern blue" data-hex="#D8E4E7" aria-pressed="false"><span class="chip__dot" style="background:#D8E4E7"></span><span class="chip__label">1624</span></button>
-          </div>
-          <p class="colour__note">In the showroom we show you the shade on the card and mix it in the sheen the room needs — mid-sheen, quarter-sheen or matt.</p>
-          <div class="colour__cta">
-            <a class="btn btn--primary" href="tel:+201024540850">Ask for the colour card</a>
-            <a class="btn btn--ghost" href="https://wa.me/201280992083" target="_blank" rel="noopener">Message on WhatsApp</a>
-          </div>
-        </div>
+        <p class="wall__note">In the showroom we show the shade on the paper card and mix it in the sheen the room needs — mid-sheen, quarter-sheen or matt. On screen the shade is approximate.</p>
+      </div>
+
+      <div class="patches reveal" data-d="1" role="group" aria-label="Colours">
+        <button class="patch" data-hex="#F5ECDB" data-name="Breeze" data-code="0552" data-desc="A warm white, bright and roomy" aria-pressed="false" style="--c:#F5ECDB;--t:#1B1D21"><span class="patch__meta"><b>Breeze</b><i>JOTUN 0552</i></span></button>
+        <button class="patch" data-hex="#E1E1D9" data-name="Limestone" data-code="10341" data-desc="An elegant, modern grey" aria-pressed="false" style="--c:#E1E1D9;--t:#1B1D21"><span class="patch__meta"><b>Limestone</b><i>JOTUN 10341</i></span></button>
+        <button class="patch" data-hex="#EDEDED" data-name="Classic White" data-code="9918" data-desc="Pure white, works with every style" aria-pressed="false" style="--c:#EDEDED;--t:#1B1D21"><span class="patch__meta"><b>Classic White</b><i>JOTUN 9918</i></span></button>
+        <button class="patch" data-hex="#F3E6CF" data-name="Vanilla Latte" data-code="1519" data-desc="A warm beige, calm and refined" aria-pressed="false" style="--c:#F3E6CF;--t:#1B1D21"><span class="patch__meta"><b>Vanilla Latte</b><i>JOTUN 1519</i></span></button>
+        <button class="patch" data-hex="#D8E4E7" data-name="Skylight" data-code="1624" data-desc="A quiet, modern blue" aria-pressed="false" style="--c:#D8E4E7;--t:#1B1D21"><span class="patch__meta"><b>Skylight</b><i>JOTUN 1624</i></span></button>
+        <button class="patch" data-hex="#F6F2E9" data-name="Ivory White" data-code="" data-desc="A soft ivory with a cream note" aria-pressed="false" style="--c:#F6F2E9;--t:#1B1D21"><span class="patch__meta"><b>Ivory White</b><i>06</i></span></button>
+        <button class="patch" data-hex="#E8D7BC" data-name="Sand Beige" data-code="" data-desc="An easy sand beige for living rooms" aria-pressed="false" style="--c:#E8D7BC;--t:#1B1D21"><span class="patch__meta"><b>Sand Beige</b><i>07</i></span></button>
+        <button class="patch" data-hex="#D6C0A3" data-name="Warm Taupe" data-code="" data-desc="A warm taupe that sits with wood" aria-pressed="false" style="--c:#D6C0A3;--t:#1B1D21"><span class="patch__meta"><b>Warm Taupe</b><i>08</i></span></button>
+        <button class="patch" data-hex="#B98E6A" data-name="Clay" data-code="" data-desc="A rich clay for a feature wall" aria-pressed="false" style="--c:#B98E6A;--t:#FFF6E7"><span class="patch__meta"><b>Clay</b><i>09</i></span></button>
+        <button class="patch" data-hex="#8A5A3B" data-name="Burnt Brown" data-code="" data-desc="Deep brown for details and woodwork" aria-pressed="false" style="--c:#8A5A3B;--t:#FFF6E7"><span class="patch__meta"><b>Burnt Brown</b><i>10</i></span></button>
+        <button class="patch" data-hex="#C99A63" data-name="Caramel" data-code="" data-desc="A warm caramel that adds heat" aria-pressed="false" style="--c:#C99A63;--t:#1B1D21"><span class="patch__meta"><b>Caramel</b><i>11</i></span></button>
+        <button class="patch" data-hex="#D3A94F" data-name="Mustard" data-code="" data-desc="A bold mustard yellow" aria-pressed="false" style="--c:#D3A94F;--t:#1B1D21"><span class="patch__meta"><b>Mustard</b><i>12</i></span></button>
+        <button class="patch" data-hex="#8C9268" data-name="Olive" data-code="" data-desc="A quiet olive for reception rooms" aria-pressed="false" style="--c:#8C9268;--t:#FFF6E7"><span class="patch__meta"><b>Olive</b><i>13</i></span></button>
+        <button class="patch" data-hex="#C6D6C0" data-name="Mint" data-code="" data-desc="A fresh, light mint green" aria-pressed="false" style="--c:#C6D6C0;--t:#1B1D21"><span class="patch__meta"><b>Mint</b><i>14</i></span></button>
+        <button class="patch" data-hex="#4F6350" data-name="Deep Green" data-code="" data-desc="A deep, dressy green" aria-pressed="false" style="--c:#4F6350;--t:#FFF6E7"><span class="patch__meta"><b>Deep Green</b><i>15</i></span></button>
+        <button class="patch" data-hex="#C4D8E6" data-name="Sky Blue" data-code="" data-desc="A light blue that opens small rooms" aria-pressed="false" style="--c:#C4D8E6;--t:#1B1D21"><span class="patch__meta"><b>Sky Blue</b><i>16</i></span></button>
+        <button class="patch" data-hex="#6E8CA6" data-name="Sea Blue" data-code="" data-desc="A calm mid-blue" aria-pressed="false" style="--c:#6E8CA6;--t:#FFF6E7"><span class="patch__meta"><b>Sea Blue</b><i>17</i></span></button>
+        <button class="patch" data-hex="#2F4159" data-name="Navy" data-code="" data-desc="Deep navy for a main wall" aria-pressed="false" style="--c:#2F4159;--t:#FFF6E7"><span class="patch__meta"><b>Navy</b><i>18</i></span></button>
+        <button class="patch" data-hex="#B9B4AC" data-name="Warm Grey" data-code="" data-desc="A neutral grey that suits anywhere" aria-pressed="false" style="--c:#B9B4AC;--t:#1B1D21"><span class="patch__meta"><b>Warm Grey</b><i>19</i></span></button>
+        <button class="patch" data-hex="#55565A" data-name="Charcoal" data-code="" data-desc="A deep charcoal for contrast" aria-pressed="false" style="--c:#55565A;--t:#FFF6E7"><span class="patch__meta"><b>Charcoal</b><i>20</i></span></button>
+      </div>
+
+      <div class="colour__cta reveal" data-d="2">
+        <a class="btn btn--primary" href="tel:+201024540850">Ask for the colour card</a>
+        <a class="btn btn--ghost" href="https://wa.me/201280992083" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
     </div>
   </section>
